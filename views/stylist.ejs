@@ -1,0 +1,11 @@
+<%- include("partials/header") %>
+<section class="page-heading"><h1>Smart stylist</h1><p>A look picked from your own closet, matched to today’s weather and favouring pieces you wear less.</p></section>
+<div class="panel">
+<form class="bar" action="/stylist"><input name="city" value="<%= city %>" placeholder="Your city, e.g. Lahore" aria-label="City" maxlength="60"><button class="btn primary">Suggest an outfit</button></form>
+<% if (problem) { %><p class="alert error"><%= problem %></p><% } %>
+<% if (weather) { %><p><%= weather.city %> is <b><%= weather.temp %>°C</b> right now.</p><% } %>
+<% if (!picks.length) { %><p>No matching clothes yet. <a href="/wardrobe/new"><u>Add clothing</u></a> to get suggestions.</p><% } else { %>
+<div class="tiles"><% picks.forEach(i => { %><figure><% if (i.imageUrl) { %><img src="<%= i.imageUrl %>" alt="<%= i.name %>"><% } %><figcaption><b><%= i.name %></b><br><%= i.category %></figcaption></figure><% }) %></div>
+<form class="bar" action="/outfits" method="POST"><% picks.forEach(i => { %><input type="hidden" name="items" value="<%= i.id %>"><% }) %><input type="hidden" name="name" value="Stylist pick"><input type="date" name="plannedDate" aria-label="Wear date"><button class="btn primary">Save this outfit</button></form>
+<% } %></div>
+<%- include("partials/footer") %>

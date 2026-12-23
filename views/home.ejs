@@ -1,0 +1,32 @@
+<%- include("partials/header") %>
+<section class="hero">
+  <div class="hero-copy">
+    
+    <h1>Your wardrobe.<br><em>Your style.</em><br>Your schedule.</h1>
+    <p class="hero-text">Bring your closet into one calm, simple space. Organize what you own, plan what to wear, and make every outfit feel like you.</p>
+    <div class="hero-actions">
+      <% if (currentUser) { %><a class="btn primary" href="/wardrobe">Open my wardrobe</a><a class="btn secondary" href="/outfits">Plan an outfit</a>
+      <% } else { %><a class="btn primary" href="/register">Create your free wardrobe</a><a class="text-link" href="/login">I already have an account →</a><% } %>
+    </div>
+    <div class="hero-note"><span class="note-dot"></span> A more thoughtful way to get dressed.</div>
+  </div>
+  <div class="hero-art">
+    <div class="art-card card-back"><span>MONDAY / 09:00</span><div class="hanger">♧</div><b>Everyday edit</b></div>
+    <div class="art-card card-front"><div class="art-top"><span>THE DAILY LOOK</span><span>✳</span></div><div class="fashion-shape"><div class="shirt"></div><div class="trousers"></div></div><div class="art-bottom"><b>Effortlessly put together.</b><small>OUTFIT NO. 024</small></div></div>
+    <div class="floating-tag">✦ &nbsp; YOUR STYLE, SORTED</div>
+  </div>
+</section>
+<section class="feature-section">
+  <div class="section-heading"><h2>Your closet, with a little clarity.</h2></div>
+  <div class="feature-grid">
+    <article class="feature-card"><span class="feature-icon">▤</span><h3>Know what you own</h3><p>Add your clothing pieces, sort them by category and color, and keep your wardrobe organized.</p></article>
+    <article class="feature-card"><span class="feature-icon">✳</span><h3>Plan the whole look</h3><p>Combine your saved pieces into outfits for work, weekends, events, or anything in between.</p></article>
+    <article class="feature-card"><span class="feature-icon">◷</span><h3>Dress with intention</h3><p>Give outfits a date and occasion so tomorrow's decision is already made.</p></article>
+  </div>
+</section>
+<section class="steps"><h2>How StyleSync works</h2><ol>
+<li><h3>Add your clothes</h3><p>Photograph each piece and save its category, color and season.</p></li>
+<li><h3>Build an outfit</h3><p>Pick pieces from your closet, or let Surprise me choose for you.</p></li>
+<li><h3>Plan the day</h3><p>Give the look a date and occasion, then track what you wear.</p></li></ol></section>
+<section class="cta"><h2>Ready to organize your closet?</h2><a class="btn" href="<%= currentUser ? '/wardrobe/new' : '/register' %>"><%= currentUser ? 'Add clothing' : 'Create free account' %></a></section>
+<%- include("partials/footer") %>

@@ -1,0 +1,15 @@
+<%- include("../partials/header") %>
+<section class="page-heading"><h1><%= item ? "Edit clothing" : "Add a piece" %></h1><p>Upload a photo, add the details, and make your digital closet feel like yours.</p></section>
+<form class="wide-form wardrobe-form" action="<%= item ? '/wardrobe/' + item._id + '?_method=PUT' : '/wardrobe' %>" method="POST" enctype="multipart/form-data">
+<div class="form-grid">
+<label>Item name *<input name="name" required maxlength="80" value="<%= item ? item.name : '' %>" placeholder="e.g. White linen shirt"></label>
+<label>Category *<select name="category" required><% ["Tops","Bottoms","Dresses","Outerwear","Shoes","Accessories","Other"].forEach(c => { %><option value="<%= c %>" <%= item && item.category===c ? "selected" : "" %>><%= c %></option><% }) %></select></label>
+<label>Color *<input name="color" required maxlength="40" value="<%= item ? item.color : '' %>" placeholder="e.g. Cream, Navy, Black"></label>
+<label>Season<select name="season"><% ["All seasons","Spring","Summer","Autumn","Winter"].forEach(s => { %><option <%= item && item.season===s ? "selected" : "" %>><%= s %></option><% }) %></select></label>
+<div class="full-span image-upload-section"><span class="field-label">Clothing photo</span><div class="upload-layout">
+<label class="upload-dropzone" for="imageFile" id="uploadDropzone"><input id="imageFile" type="file" name="imageFile" accept="image/jpeg,image/png,image/webp,image/gif" hidden><span class="upload-symbol">＋</span><strong>Choose an image or drop it here</strong><small>JPG, PNG, WEBP or GIF · Large photos are resized automatically</small><span class="upload-browse">Browse files</span></label>
+<div class="image-preview-wrap"><img id="imagePreview" class="image-preview" src="<%= item && item.imageUrl ? item.imageUrl : '' %>" alt="Clothing preview" <%= item && item.imageUrl ? '' : 'hidden' %>><div id="previewEmpty" class="preview-empty" <%= item && item.imageUrl ? 'hidden' : '' %>>Your photo preview will appear here</div><button type="button" class="remove-preview" id="removeImage" <%= item && item.imageUrl ? '' : 'hidden' %>>Remove photo</button></div>
+</div><input type="hidden" name="removeImage" id="removeImageFlag" value="false"><label class="url-fallback">Or paste an image URL<input type="url" name="imageUrl" id="imageUrl" value="<%= item && item.imageUrl && !item.imageUrl.startsWith('/') ? item.imageUrl : '' %>" placeholder="https://example.com/image.jpg"></label><small class="upload-note">Uploading a new photo replaces the current one. A new upload takes priority over the URL.</small></div>
+<label class="full-span">Notes (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Fit, brand, or anything you want to remember..."><%= item ? item.notes : '' %></textarea></label>
+</div><div class="form-actions"><a class="btn secondary" href="/wardrobe">Cancel</a><button class="btn primary" type="submit"><%= item ? "Save changes" : "Add to wardrobe" %></button></div></form>
+<%- include("../partials/footer") %>

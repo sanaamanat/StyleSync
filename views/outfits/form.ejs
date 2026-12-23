@@ -1,0 +1,37 @@
+<%- include("../partials/header") %>
+<section class="page-heading">
+  
+  <h1><%= outfit ? "Edit your look" : "Design your outfit" %></h1>
+  <p>Choose clothes by looking at their photos. Select as many pieces as you like and build a look that feels like you.</p>
+</section>
+<form class="visual-outfit-form" action="<%= outfit ? '/outfits/' + outfit._id + '?_method=PUT' : '/outfits' %>" method="POST">
+  <section class="outfit-builder-main">
+    <div class="builder-heading"><div><h2>Your wardrobe</h2><p>Tap a photo to add or remove it from your outfit.</p></div><div class="selected-counter"><strong id="selectedCount">0</strong><span>selected</span></div></div>
+    <% if (items.length === 0) { %><div class="helper-box">Your wardrobe is empty. <a href="/wardrobe/new">Upload your first clothing photo</a> before designing an outfit.</div><% } else { %>
+      <div class="wardrobe-tools"><label class="wardrobe-search"><span>⌕</span><input id="outfitSearch" type="search" placeholder="Search your clothes..." aria-label="Search clothing"></label>
+        <div class="category-filters" id="categoryFilters"><button type="button" class="filter-chip active" data-filter="All">All items</button><% ["Tops","Bottoms","Dresses","Outerwear","Shoes","Accessories","Other"].forEach(c => { %><button type="button" class="filter-chip" data-filter="<%= c %>"><%= c %></button><% }) %></div>
+      </div>
+      <button type="button" class="btn secondary" id="surpriseMe">Surprise me with an outfit</button>
+      <div class="visual-clothing-grid" id="visualClothingGrid">
+        <% items.forEach(item => { const chosen = outfit && outfit.items.some(id => id.toString() === item._id.toString()); %>
+          <label class="visual-clothing-card <%= chosen ? 'is-selected' : '' %>" data-category="<%= item.category %>" data-name="<%= item.name.toLowerCase() %>">
+            <input class="clothing-choice" type="checkbox" name="items" value="<%= item._id %>" <%= chosen ? "checked" : "" %>>
+            <span class="clothing-photo-wrap"><% if (item.imageUrl) { %><img src="<%= item.imageUrl %>" alt="<%= item.name %>" class="clothing-photo" loading="lazy" onerror="this.style.display='none';this.nextElementSibling.hidden=false"><span class="clothing-photo-fallback" hidden>✳<small>Image unavailable</small></span><% } else { %><span class="clothing-photo-fallback">✳<small>No photo yet</small></span><% } %><span class="photo-check">✓</span><span class="photo-add">＋ Add</span></span>
+            <span class="clothing-card-info"><strong><%= item.name %></strong><small><%= item.category %> · <%= item.color %></small></span>
+          </label>
+        <% }) %>
+      </div><p class="no-search-results" id="noSearchResults" hidden>No clothing matches your search.</p>
+    <% } %>
+  </section>
+  <aside class="outfit-builder-side">
+    <div class="live-outfit-preview"><h2>Outfit preview</h2><p class="preview-hint">Your selected clothing photos will appear here.</p><div class="selected-preview-grid" id="selectedPreviewGrid"><div class="preview-empty-tile"><span>＋</span><small>Select clothes to start</small></div></div><div class="preview-summary"><strong id="previewSummary">No pieces selected yet</strong><span>Change your selection any time.</span></div></div>
+    <div class="outfit-details-panel"><h2>Outfit details</h2>
+      <label>Outfit name *<input name="name" required maxlength="80" value="<%= outfit ? outfit.name : '' %>" placeholder="e.g. Everyday campus look"></label>
+      <label>Occasion<select name="occasion"><% ["Casual","Work","University","Formal","Party","Travel","Other"].forEach(o => { %><option <%= outfit && outfit.occasion === o ? "selected" : "" %>><%= o %></option><% }) %></select></label>
+      <label>Wear date<input type="date" name="plannedDate" value="<%= outfit && outfit.plannedDate ? new Date(outfit.plannedDate).toISOString().slice(0,10) : '' %>"></label>
+      <label>Notes (optional)<textarea name="notes" rows="3" maxlength="500" placeholder="Add styling ideas or reminders..."><%= outfit ? outfit.notes : '' %></textarea></label>
+      <div class="builder-actions"><a class="btn secondary" href="/outfits">Cancel</a><button class="btn primary" type="submit" <%= items.length === 0 ? 'disabled' : '' %>><%= outfit ? "Save changes" : "Save my outfit" %></button></div>
+    </div>
+  </aside>
+</form>
+<%- include("../partials/footer") %>

@@ -1,0 +1,4 @@
+<%- include("partials/header") %>
+<section class="page-heading"><h1><%= outfit.name %></h1><p><%= outfit.occasion %> outfit shared from StyleSync</p></section>
+<div class="panel"><div class="tiles"><% outfit.items.forEach(i => { %><figure><% if (i.imageUrl) { %><img src="<%= i.imageUrl.startsWith('/images/') ? '/look/' + outfit.shareId + '/photo/' + i.id : i.imageUrl %>" alt="<%= i.name %>"><% } %><figcaption><b><%= i.name %></b><br><%= i.category %></figcaption></figure><% }) %></div></div>
+<%- include("partials/footer") %>

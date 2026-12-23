@@ -1,0 +1,4 @@
+<%- include("partials/header") %>
+<section class="page-heading"><h1>My profile</h1><p>Your StyleSync account details.</p></section>
+<div class="profile-card"><div class="avatar"><%= currentUser.name.charAt(0).toUpperCase() %></div><div><h2><%= currentUser.name %></h2><p><%= currentUser.email %></p><span class="pill"><%= currentUser.role %></span></div></div>
+<%- include("partials/footer") %>

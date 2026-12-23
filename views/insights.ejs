@@ -1,0 +1,7 @@
+<%- include("partials/header") %>
+<section class="page-heading"><h1>Wardrobe insights</h1><p>See what you own and what you actually wear.</p></section>
+<div class="panel"><div class="stats"><div><b><%= total %></b>pieces</div><div><b><%= usage %>%</b>of closet worn</div><div><b><%= unworn.length %></b>never worn</div></div>
+<% [["By category", categories], ["By color", colors]].forEach(([heading, rows]) => { %><h2><%= heading %></h2><% rows.forEach(([name, n]) => { %><div class="meter"><span><%= name %></span><progress max="<%= total %>" value="<%= n %>"></progress><b><%= n %></b></div><% }) %><% }) %>
+<h2>Most worn</h2><p><%= worn.slice(0, 5).map(i => i.name + " (" + i.wearCount + ")").join(", ") || "Nothing yet. Use “Wore it” in your wardrobe." %></p>
+<h2>Waiting to be worn</h2><p><%= unworn.slice(0, 8).map(i => i.name).join(", ") || "Every piece has been worn." %></p></div>
+<%- include("partials/footer") %>

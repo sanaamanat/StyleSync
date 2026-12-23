@@ -1,0 +1,6 @@
+<%- include("partials/header") %>
+<section class="page-heading"><h1>Outfit calendar</h1><p>Your planned looks, month by month.</p></section>
+<div class="panel"><div class="bar"><a class="btn secondary" href="/calendar?month=<%= prev %>">Previous</a><h2><%= label %></h2><a class="btn secondary" href="/calendar?month=<%= next %>">Next</a></div>
+<div class="cal-scroll"><div class="cal"><% ["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].forEach(d => { %><b><%= d %></b><% }) %><% for (let i = 0; i < blanks; i++) { %><span></span><% } %>
+<% for (let d = 1; d <= days; d++) { %><div><%= d %><% outfits.filter(o => o.plannedDate.getUTCDate() === d).forEach(o => { %><a href="/outfits/<%= o.id %>/edit"><%= o.name %></a><% }) %></div><% } %></div></div></div>
+<%- include("partials/footer") %>

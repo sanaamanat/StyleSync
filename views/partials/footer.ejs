@@ -1,0 +1,12 @@
+</main>
+<footer class="footer">
+  <div class="footer-grid">
+    <div><a class="footer-brand" href="/">StyleSync</a><p>Your digital wardrobe and outfit planner. See what you own and decide what to wear before the morning rush.</p></div>
+    <nav aria-label="Product"><h4>Product</h4><a href="/wardrobe">My wardrobe</a><a href="/outfits">Outfit planner</a><a href="/outfits/new">Design an outfit</a></nav>
+    <nav aria-label="Account"><h4>Account</h4><% if (currentUser) { %><a href="/profile">Profile</a><% } else { %><a href="/register">Create account</a><a href="/login">Log in</a><% } %></nav>
+  </div>
+  <div class="footer-bottom"><span>&copy; <%= new Date().getFullYear() %> StyleSync. All rights reserved.</span><a href="#top">Back to top</a></div>
+</footer>
+<script src="/js/main.js"></script>
+</body>
+</html>
