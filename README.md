@@ -1,6 +1,6 @@
 # StyleSync – Digital Wardrobe & Outfit Planner
 
-**Live app:** https://style-sync-alvksaelz-sanaamanat844-2750.vercel.app/
+**Live app:** https://stylesync-sanaamanat.vercel.app/
 
 **Developer:** Sana Amanat (FA23-BCE-108)
 
