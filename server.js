@@ -74,6 +74,7 @@ app.use((req, res) => {
 app.use((error, req, res, next) => {
   if (error.name === "CastError") return res.status(404).render("404", { title: "Page not found" });
   console.error(error);
+
   res.status(500).send("Something went wrong. Please go back and try again.");
 });
 
