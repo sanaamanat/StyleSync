@@ -3,7 +3,6 @@
 **Live app:** https://stylesync-sanaamanat.vercel.app/
 
 **Developer:** Sana Amanat (FA23-BCE-108)
-**Course:** Web Technologies (CSC336), 3 Credit Hours · **Teacher:** Aamer Mehmood
 
 StyleSync lets users record their clothes, combine them into outfits and plan what to wear.
 
