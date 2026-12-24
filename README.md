@@ -70,9 +70,4 @@ vercel.json   Deployment settings
 ## Make an admin
 Register, then in Atlas open the `users` collection, change your account's `role` from `user` to `admin`, and log in again.
 
-## Common problems
-- **Port 3000 busy:** stop the other server with `Ctrl + C`, or change `PORT`.
-- **Database error:** check `MONGODB_URI`, the password and Atlas Network Access.
-- **Error on Vercel:** check the Logs, and redeploy after changing environment variables.
 
-This is a course project for personal, non-commercial use.
